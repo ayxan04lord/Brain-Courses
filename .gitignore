@@ -1,32 +1,46 @@
 .DS_Store
 
+# CodeIgniter specific
 application/cache/*
 !application/cache/index.html
+!application/cache/.htaccess
 
 application/logs/*
 !application/logs/index.html
+!application/logs/.htaccess
 
 !application/*/.htaccess
 
+# Composer
 composer.lock
-tests/mocks/database/ci_test.sqlite
-
-user_guide_src/build/*
-user_guide_src/cilexer/build/*
-user_guide_src/cilexer/dist/*
-user_guide_src/cilexer/pycilexer.egg-info/*
 /vendor/
 
 # IDE Files
-#-------------------------
+.vscode/
 /nbproject/
 .idea/*
 
-## Sublime Text cache files
+# Sublime Text
 *.tmlanguage.cache
 *.tmPreferences.cache
 *.stTheme.cache
 *.sublime-workspace
 *.sublime-project
+
+# Test files
+tests/mocks/database/ci_test.sqlite
 /tests/tests/
 /tests/results/
+user_guide_src/build/*
+user_guide_src/cilexer/build/*
+user_guide_src/cilexer/dist/*
+user_guide_src/cilexer/pycilexer.egg-info/*
+
+# Uploads (optional - uncomment if you don't want to track uploads)
+# uploads/*
+# !uploads/.htaccess
+
+# Log files
+*.log
+log-*.php
+loglog-*.php

@@ -236,6 +236,11 @@ class CI_Exceptions {
 	 */
 	public function show_php_error($severity, $message, $filepath, $line)
 	{
+		// Skip E_DEPRECATED (8192) and E_STRICT (2048) to prevent headers-already-sent issues
+		if (in_array($severity, array(E_DEPRECATED, E_STRICT, E_USER_DEPRECATED)))
+		{
+			return;
+		}
 		$templates_path = config_item('error_views_path');
 		if (empty($templates_path))
 		{
